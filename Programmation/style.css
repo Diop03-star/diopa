@@ -60,3 +60,22 @@ section { padding: 50px 0 20px; }
 
 @media (max-width: 800px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .why-grid { grid-template-columns: 1fr; } }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 40px; }
+.contact-box { padding: 14px; }
+.contact-box h3 { font-size: 0.85rem; margin-bottom: 10px; }
+.info-list { list-style: none; font-size: 0.72rem; color: #555; }
+.info-list li { margin-bottom: 4px; }
+.hours { font-size: 0.72rem; color: #555; margin: 14px 0 10px; }
+
+.contact-form { display: flex; flex-direction: column; gap: 8px; }
+.contact-form input,
+.contact-form textarea {
+  width: 100%; border: 1px solid #e3e5ea; border-radius: 8px;
+  padding: 8px 10px; font: inherit; font-size: 0.75rem;
+}
+.contact-form input:focus,
+.contact-form textarea:focus { outline: none; border-color: #111; }
+.contact-form textarea { min-height: 80px; resize: vertical; }
+.contact-form .btn { padding: 9px; font-size: 0.8rem; }
+
+@media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } }
