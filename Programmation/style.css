@@ -48,3 +48,15 @@ section { padding: 50px 0 20px; }
 
 @media (max-width: 800px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .products-grid { grid-template-columns: 1fr; } }
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.why { padding: 12px; }
+.why-icon {
+  width: 26px; height: 26px; border-radius: 8px;
+  background: #f0f1f4; margin-bottom: 10px;
+  display: grid; place-items: center; font-size: 0.9rem;
+}
+.why h3 { font-size: 0.85rem; }
+.why p { font-size: 0.72rem; color: #777; margin-top: 4px; }
+
+@media (max-width: 800px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .why-grid { grid-template-columns: 1fr; } }
