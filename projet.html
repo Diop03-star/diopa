@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electroshop</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f7f7fa;
+        }
+
+        .header {
+            background-color: white;
+            height: 70px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            box-shadow: 0 0 10px #a59e9e;
+        }
+
+        /* LOGO */
+        .Parent_logo {
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 40px;
+            width: 40px;
+            border-radius: 10px;
+            background-color: black;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .texte_logo {
+            margin-left: 10px;
+            font-size: 16px;
+        }
+
+        .texte_logo_2 {
+            font-size: 10px;
+            color: gray;
+            margin-top: 3px;
+        }
+
+        /* BOUTONS */
+        .Parent_button {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .Parent_button button {
+            border: none;
+            background-color: white;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .Parent_button button:last-child {
+            background-color: black;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+        }
+
+        /* Le conteneur */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            box-sizing: border-box;
+            flex-wrap: wrap;
+        }
+
+
+        .texte {
+            flex: 1;
+            min-width: 280px;
+            max-width: 480px;
+        }
+
+        .grand-titre {
+            margin: 0 0 16px 0;
+            font-size: 40px;
+            line-height: 1.15;
+            color: #111111;
+        }
+
+        .paragraphe {
+            margin: 0 0 24px 0;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #444444;
+        }
+
+        /* Les deux boutons */
+        .boutons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .bouton {
+            padding: 12px 18px;
+            font-size: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .bouton-noir {
+            background: #111111;
+            color: #ffffff;
+            border: 1px solid #111111;
+        }
+
+        .bouton-blanc {
+            background: #ffffff;
+            color: #111111;
+            border: 1px solid #dddddd;
+        }
+
+
+        .cadre {
+            width: 420px;
+            max-width: 100%;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+
+        .badge {
+            display: inline-block;
+            background: #111111;
+            color: #ffffff;
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .image {
+            height: 160px;
+            border-radius: 14px;
+            background: #2f5d57;
+            overflow: hidden;
+        }
+
+        .image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .titre {
+            margin: 14px 0 6px 0;
+            font-size: 18px;
+            color: #111111;
+        }
+
+        .description {
+            margin: 0 0 14px 0;
+            font-size: 13px;
+            color: #666666;
+            line-height: 1.5;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .case {
+            background: #f6f6f8;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .case-valeur {
+            font-size: 16px;
+            font-weight: bold;
+            color: #111111;
+        }
+
+        .case-texte {
+            font-size: 11px;
+            color: #777777;
+        }
+
+        /* CATÉGORIES  */
+        .categories {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 20px 60px 20px;
+            box-sizing: border-box;
+        }
+
+        .categories-titre {
+            margin: 0 0 6px 0;
+            font-size: 22px;
+            color: #111111;
+        }
+
+        .categories-texte {
+            margin: 0 0 24px 0;
+            max-width: 520px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #666666;
+        }
+
+        /* La grille */
+        .categories-grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        /* Une carte */
+        .carte {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .carte img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+
+        /* La petite étiquette grise (Cuisine, Froid...) */
+        .etiquette {
+            display: inline-block;
+            background: #f0f0f3;
+            color: #333333;
+            font-size: 11px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin: 14px 0 10px 0;
+        }
+
+        .carte-titre {
+            margin: 0 0 4px 0;
+            font-size: 16px;
+            color: #111111;
+        }
+
+        .carte-texte {
+            margin: 0;
+            font-size: 13px;
+            color: #777777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div class="Parent_logo">
+            <div class="logo"> E S </div>
+            <div class="texte_logo"> <strong>Electroshop</strong>
+                <p class="texte_logo_2">Electromenager fiable & accessible</p>
+            </div>
+        </div>
+
+        <div class="Parent_button">
+            <button>Accueil</button>
+            <button>Catégories</button>
+            <button>Produits</button>
+            <button>Contact</button>
+            <button>Voir les offres</button>
+        </div>
+    </div>
+
+    <div class="hero">
+
+
+        <div class="texte">
+            <h1 class="grand-titre">Équipez votre maison avec un électroménager moderne.</h1>
+
+            <p class="paragraphe">
+                Découvrez une sélection de produits essentiels : réfrigérateurs, machines à laver,
+                micro-ondes, aspirateurs et petits appareils — au meilleur rapport qualité/prix.
+            </p>
+
+            <div class="boutons">
+                <button class="bouton bouton-noir">Acheter maintenant</button>
+                <button class="bouton bouton-blanc">Explorer les catégories</button>
+            </div>
+        </div>
+
+        <div class="cadre">
+
+            <span class="badge">Promo de la semaine</span>
+
+
+            <div class="image"><img src="image.jpg" alt=""></div>
+
+            <h3 class="titre">Pack Cuisine Essentiel</h3>
+
+            <p class="description">
+                Micro-ondes + Blender + Bouilloire — parfait pour démarrer ou équiper un studio
+            </p>
+
+            <div class="grille">
+                <div class="case">
+                    <div class="case-valeur">-20%</div>
+                    <div class="case-texte">sur le pack</div>
+                </div>
+
+                <div class="case">
+                    <div class="case-valeur">48h</div>
+                    <div class="case-texte">livraison rapide</div>
+                </div>
+
+                <div class="case">
+                    <div class="case-valeur">1 an</div>
+                    <div class="case-texte">garantie</div>
+                </div>
+
+                <div class="case">
+                    <div class="case-valeur">Support</div>
+                    <div class="case-texte">7j/7</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="categories">
+        <h2 class="categories-titre">Catégories</h2>
+        <p class="categories-texte">
+            Choisissez rapidement ce dont vous avez besoin. Produits pensés pour le confort et l'efficacité.
+        </p>
+
+        <div class="categories-grille">
+
+            <div class="carte">
+                <img src="cuisine.jpg" alt="Cuisine - petit électroménager">
+                <span class="etiquette">Cuisine</span>
+                <h3 class="carte-titre">Micro-ondes &amp; Mixeurs</h3>
+                <p class="carte-texte">Pour cuisiner vite et bien</p>
+            </div>
+
+            <div class="carte">
+                <img src="refrigerateur.jpg" alt="Réfrigérateurs">
+                <span class="etiquette">Froid</span>
+                <h3 class="carte-titre">Réfrigérateurs</h3>
+                <p class="carte-texte">Économie d'énergie</p>
+            </div>
+
+            <div class="carte">
+                <img src="lave-linge.jpg" alt="Lave-linge">
+                <span class="etiquette">Entretien</span>
+                <h3 class="carte-titre">Lave-linge</h3>
+                <p class="carte-texte">Silencieux robustes</p>
+            </div>
+
+            <div class="carte">
+                <img src="aspirateur.jpg" alt="Aspirateurs">
+                <span class="etiquette">Maison</span>
+                <h3 class="carte-titre">Aspirateurs</h3>
+                <p class="carte-texte">Nettoyage facile</p>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
